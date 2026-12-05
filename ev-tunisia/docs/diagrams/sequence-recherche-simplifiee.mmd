@@ -1,0 +1,14 @@
+sequenceDiagram
+  actor U as Conducteur
+  participant F as Barre de filtres
+  participant A as App
+  participant R as filtres.js
+  participant V as Liste + Carte
+  U->>F: saisit « Sousse »
+  F->>A: onFiltre('recherche', 'Sousse')
+  A->>R: appliquerFiltres(bornes, filtres)
+  R->>R: filter() × 4, puis sort()
+  R-->>A: bornesFiltrees
+  A->>V: props bornesFiltrees
+  V->>V: map() → cartes et marqueurs
+  V-->>U: résultats mis à jour

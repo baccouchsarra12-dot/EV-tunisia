@@ -1,0 +1,53 @@
+classDiagram
+  direction LR
+  class Filtres {
+    +String recherche
+    +String disponibilite
+    +int puissanceMin
+    +String connecteur
+    +String tri
+  }
+  class ModuleRecherche {
+    <<module filtres.js>>
+    +rechercherBornes(bornes, terme) Borne[]
+    +filtrerParDisponibilite(bornes, dispo) Borne[]
+    +filtrerParPuissance(bornes, min) Borne[]
+    +filtrerParConnecteur(bornes, type) Borne[]
+    +trierBornes(bornes, critere) Borne[]
+    +appliquerFiltres(bornes, filtres) Borne[]
+  }
+  class ModuleStatistique {
+    <<module statistiques.js>>
+    +puissanceTotale(bornes) int
+    +nombreDisponibles(bornes) int
+    +tauxDisponibilite(bornes) int
+    +prixMoyen(bornes) float
+    +compterPar(bornes, champ) Object
+    +repartitionConnecteurs(bornes) Object
+    +borneLaPlusPuissante(bornes) Borne
+    +emprise(bornes) Bounds
+    +estimerRecharge(borne, kWh) Estimation
+    +calculerIndicateurs(bornes) Indicateurs
+  }
+  class Indicateurs {
+    +int total
+    +int puissanceTotale
+    +int disponibles
+    +int tauxDisponibilite
+    +float prixMoyen
+    +int villes
+    +Borne plusPuissante
+    +Borne moinsChere
+  }
+  class Estimation {
+    +float cout
+    +int dureeMinutes
+  }
+  class Borne {
+    <<objet JS>>
+  }
+  ModuleRecherche ..> Filtres : lit
+  ModuleRecherche ..> Borne : filter() / sort()
+  ModuleStatistique ..> Borne : reduce()
+  ModuleStatistique ..> Indicateurs : produit
+  ModuleStatistique ..> Estimation : produit

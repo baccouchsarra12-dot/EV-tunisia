@@ -1,0 +1,18 @@
+flowchart TD
+  debut((Début)) --> ouvrir["Ouvrir EV Tunisia"]
+  ouvrir --> choix{"Que veut faire<br/>le conducteur ?"}
+  choix -->|"Localiser"| carte["Afficher la carte de la Tunisie"]
+  choix -->|"Chercher"| liste["Afficher la liste des bornes"]
+  choix -->|"Analyser"| stats["Afficher les statistiques"]
+  carte --> filtrer
+  liste --> filtrer["Saisir un nom / une ville<br/>et choisir les filtres"]
+  filtrer --> calc["filter() + sort()<br/>sur le tableau des bornes"]
+  calc --> resultat{"Bornes<br/>trouvées ?"}
+  resultat -->|"Non"| vide["Message « Aucune borne »<br/>+ Réinitialiser"] --> filtrer
+  resultat -->|"Oui"| choisir["Sélectionner une borne"]
+  choisir --> fiche["Consulter la fiche technique"]
+  fiche --> simu["Simuler la recharge<br/>coût et durée"]
+  stats --> calcStats["reduce() calcule<br/>les indicateurs"]
+  calcStats --> graphes["Afficher KPI et graphiques"]
+  simu --> fin((Fin))
+  graphes --> fin

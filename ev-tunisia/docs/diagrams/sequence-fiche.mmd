@@ -1,0 +1,20 @@
+sequenceDiagram
+  autonumber
+  actor U as Conducteur
+  participant C as CarteTunisie
+  participant RT as Routeur (HashRouter)
+  participant D as DetailBorne
+  participant S as Module statistique
+  U->>C: clique sur un marqueur
+  C->>C: onSelect(id) puis map.flyTo()
+  C-->>U: popup : nom, statut, puissance, tarif
+  U->>C: « Voir la fiche technique »
+  C->>RT: navigation vers /bornes/:id
+  RT->>D: affiche DetailBorne
+  D->>D: useParams() puis bornes.find(b => b.id === id)
+  U->>D: règle l'énergie à recharger (kWh)
+  D->>S: estimerRecharge(borne, kWh)
+  S-->>D: { cout, dureeMinutes }
+  D->>S: prixMoyen(bornes), puissanceMoyenne(bornes)
+  S-->>D: moyennes du réseau
+  D-->>U: caractéristiques, coût, durée, comparaison

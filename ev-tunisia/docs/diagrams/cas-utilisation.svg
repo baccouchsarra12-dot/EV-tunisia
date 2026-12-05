@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+  <defs>
+    <marker id="fleche" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10" fill="none" stroke="#0f3d2e" stroke-width="1.6"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="760" fill="#ffffff"/>
+
+  <!-- Frontière du système -->
+  <rect x="240" y="30" width="930" height="700" rx="18" fill="#f7fbf9" stroke="#0f3d2e" stroke-width="2"/>
+  <text x="705" y="62" text-anchor="middle" font-size="20" font-weight="700" fill="#0f3d2e">Système « EV Tunisia »</text>
+
+  <!-- Acteur -->
+  <g stroke="#0f3d2e" stroke-width="2.4" fill="none" stroke-linecap="round">
+    <circle cx="110" cy="330" r="20" fill="#ffffff"/>
+    <line x1="110" y1="350" x2="110" y2="415"/>
+    <line x1="72" y1="372" x2="148" y2="372"/>
+    <line x1="110" y1="415" x2="80" y2="462"/>
+    <line x1="110" y1="415" x2="140" y2="462"/>
+  </g>
+  <text x="110" y="492" text-anchor="middle" font-size="17" font-weight="700" fill="#0f3d2e">Conducteur</text>
+  <text x="110" y="512" text-anchor="middle" font-size="13" fill="#4b5d56">(utilisateur)</text>
+
+  <!-- Associations acteur → cas principaux -->
+  <g stroke="#0f3d2e" stroke-width="1.6">
+    <line x1="150" y1="390" x2="306" y2="125"/>
+    <line x1="150" y1="390" x2="306" y2="245"/>
+    <line x1="150" y1="390" x2="306" y2="365"/>
+    <line x1="150" y1="390" x2="306" y2="485"/>
+    <line x1="150" y1="390" x2="306" y2="605"/>
+  </g>
+
+  <!-- Cas d'utilisation principaux -->
+  <g font-size="15" font-weight="600" fill="#0f1f19" text-anchor="middle">
+    <ellipse cx="465" cy="125" rx="160" ry="38" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="465" y="120">Visualiser les bornes</text><text x="465" y="139">sur la carte de la Tunisie</text>
+
+    <ellipse cx="465" cy="245" rx="160" ry="38" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="465" y="240">Consulter la liste</text><text x="465" y="259">des bornes</text>
+
+    <ellipse cx="465" cy="365" rx="160" ry="38" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="465" y="360">Rechercher une borne</text><text x="465" y="379">par nom ou par ville</text>
+
+    <ellipse cx="465" cy="485" rx="160" ry="38" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="465" y="480">Consulter la fiche</text><text x="465" y="499">technique d'une borne</text>
+
+    <ellipse cx="465" cy="605" rx="160" ry="38" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="465" y="600">Consulter les statistiques</text><text x="465" y="619">du réseau</text>
+  </g>
+
+  <!-- Cas d'utilisation secondaires -->
+  <g font-size="14" font-weight="500" fill="#0f1f19" text-anchor="middle">
+    <ellipse cx="950" cy="95" rx="170" ry="32" fill="#ffffff" stroke="#16a34a" stroke-width="1.6"/>
+    <text x="950" y="100">Changer le fond de carte</text>
+
+    <ellipse cx="950" cy="170" rx="170" ry="32" fill="#ffffff" stroke="#16a34a" stroke-width="1.6"/>
+    <text x="950" y="166">Sélectionner une borne</text><text x="950" y="183">(zoom + popup)</text>
+
+    <ellipse cx="950" cy="250" rx="170" ry="32" fill="#ffffff" stroke="#16a34a" stroke-width="1.6"/>
+    <text x="950" y="246">Trier les bornes</text><text x="950" y="263">(nom, puissance, prix, note)</text>
+
+    <ellipse cx="950" cy="330" rx="170" ry="32" fill="#ffffff" stroke="#16a34a" stroke-width="1.6"/>
+    <text x="950" y="326">Filtrer selon</text><text x="950" y="343">la disponibilité</text>
+
+    <ellipse cx="950" cy="410" rx="170" ry="32" fill="#ffffff" stroke="#16a34a" stroke-width="1.6"/>
+    <text x="950" y="406">Filtrer par puissance</text><text x="950" y="423">ou type de connecteur</text>
+
+    <ellipse cx="950" cy="505" rx="170" ry="32" fill="#ffffff" stroke="#16a34a" stroke-width="1.6"/>
+    <text x="950" y="501">Simuler une recharge</text><text x="950" y="518">(coût et durée)</text>
+
+    <ellipse cx="950" cy="625" rx="170" ry="32" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+    <text x="950" y="621">Calculer automatiquement</text><text x="950" y="638">les indicateurs (reduce)</text>
+  </g>
+
+  <!-- Relations extend / include -->
+  <g stroke="#0f3d2e" stroke-width="1.5" stroke-dasharray="7 5" fill="none" marker-end="url(#fleche)">
+    <line x1="780" y1="97" x2="624" y2="118"/>
+    <line x1="780" y1="168" x2="622" y2="136"/>
+    <line x1="780" y1="250" x2="626" y2="246"/>
+    <line x1="780" y1="330" x2="624" y2="358"/>
+    <line x1="780" y1="408" x2="622" y2="374"/>
+    <line x1="780" y1="503" x2="626" y2="487"/>
+    <line x1="626" y1="607" x2="778" y2="623"/>
+  </g>
+  <g font-size="12.5" font-style="italic" fill="#0f3d2e" text-anchor="middle">
+    <text x="702" y="98">«extend»</text>
+    <text x="704" y="141">«extend»</text>
+    <text x="703" y="240">«extend»</text>
+    <text x="702" y="335">«extend»</text>
+    <text x="702" y="408">«extend»</text>
+    <text x="703" y="486">«extend»</text>
+    <text x="702" y="604">«include»</text>
+  </g>
+</svg>

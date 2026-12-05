@@ -1,0 +1,26 @@
+sequenceDiagram
+  autonumber
+  actor U as Conducteur
+  participant F as BarreRecherche / BarreFiltres
+  participant A as App (état filtres)
+  participant R as Module de recherche
+  participant L as ListeBornes
+  participant C as CarteTunisie
+  U->>F: saisit « Sousse », choisit « Disponibles »
+  F->>A: onFiltre(clé, valeur)
+  A->>A: setFiltres({ ...filtres, [clé]: valeur })
+  A->>R: appliquerFiltres(bornes, filtres)
+  R->>R: rechercherBornes() — filter()
+  R->>R: filtrerParDisponibilite() — filter()
+  R->>R: filtrerParPuissance() / filtrerParConnecteur()
+  R->>R: trierBornes() — sort() sur une copie
+  R-->>A: bornesFiltrees
+  par Rendu synchronisé
+    A->>L: props bornesFiltrees
+    L->>L: bornesFiltrees.map(b => CarteBorne)
+  and
+    A->>C: props bornesFiltrees
+    C->>C: bornesFiltrees.map(b => Marker)
+  end
+  L-->>U: liste mise à jour
+  C-->>U: marqueurs mis à jour

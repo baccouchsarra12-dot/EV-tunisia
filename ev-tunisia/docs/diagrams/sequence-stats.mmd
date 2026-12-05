@@ -1,0 +1,17 @@
+sequenceDiagram
+  autonumber
+  actor U as Conducteur
+  participant P as Statistiques (page)
+  participant S as Module statistique
+  U->>P: ouvre l'onglet « Statistiques »
+  P->>S: calculerIndicateurs(bornes)
+  loop pour chaque indicateur
+    S->>S: bornes.reduce((acc, b) => …, valeurInitiale)
+  end
+  S-->>P: { total, puissanceTotale, disponibles, prixMoyen, … }
+  P->>S: compterPar(bornes, 'ville'), puissanceParVille(bornes)
+  S-->>P: { Tunis: 2, Sousse: 2, … }
+  P->>S: versClassement(objet)
+  S-->>P: [{ label, valeur }] triés
+  P->>P: donnees.map(d => barre du graphique)
+  P-->>U: cartes KPI, anneau, barres, bornes remarquables

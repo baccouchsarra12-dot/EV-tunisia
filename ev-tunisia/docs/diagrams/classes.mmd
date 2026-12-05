@@ -1,0 +1,56 @@
+classDiagram
+  direction LR
+  class Gouvernorat {
+    +String nom
+  }
+  class Ville {
+    +String nom
+  }
+  class Operateur {
+    +String nom
+  }
+  class Borne {
+    +int id
+    +String nom
+    +String adresse
+    +float latitude
+    +float longitude
+    +int puissance
+    +TypeCourant typeCourant
+    +int nombrePoints
+    +int pointsLibres
+    +Statut statut
+    +float prix
+    +String horaires
+    +float note
+    +int miseEnService
+    +estDisponible() boolean
+    +categorie() String
+  }
+  class Connecteur {
+    <<enumeration>>
+    TYPE_2
+    CCS_COMBO_2
+    CHADEMO
+  }
+  class Statut {
+    <<enumeration>>
+    DISPONIBLE
+    OCCUPEE
+    MAINTENANCE
+  }
+  class TypeCourant {
+    <<enumeration>>
+    AC
+    DC
+  }
+  class Service {
+    +String libelle
+  }
+  Gouvernorat "1" *-- "1..*" Ville : regroupe
+  Ville "1" o-- "0..*" Borne : accueille
+  Operateur "1" -- "0..*" Borne : exploite
+  Borne "0..*" --> "1..*" Connecteur : propose
+  Borne "0..*" --> "0..*" Service : offre
+  Borne ..> Statut
+  Borne ..> TypeCourant
